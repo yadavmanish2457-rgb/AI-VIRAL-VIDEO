@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d16">
+<title>AI Viral Studio</title>
+<style>
+:root{--bg:#070a10;--card:#111824;--card2:#0c131e;--line:#253149;--text:#f5f7fb;--muted:#8f9bad;--accent:#7181ff;--green:#72e6a0;--danger:#ff6b6b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:82px}
+button,input,textarea,select{font:inherit}.top{position:sticky;top:0;z-index:20;background:rgba(9,13,22,.94);backdrop-filter:blur(16px);border-bottom:1px solid #202838;padding:14px 16px}.topin{max-width:920px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;font-size:20px}.sub{font-size:11px;color:var(--muted);margin-top:2px}.server{font-size:12px;text-align:right}.online{color:var(--green)}.offline{color:var(--danger)}
+.wrap{max-width:920px;margin:auto;padding:14px}.page{display:none}.page.active{display:block}.hero{background:linear-gradient(145deg,#121a2a,#0d1420);border:1px solid #2b3850;border-radius:24px;padding:22px;margin:8px 0 14px}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.08em}.hero h1{font-size:34px;line-height:1.08;margin:8px 0 10px}.hero p{color:#aab4c4;line-height:1.55;margin:0 0 16px}.btn{border:0;background:var(--accent);color:#fff;border-radius:13px;padding:13px 16px;font-weight:900;cursor:pointer}.btn.secondary{background:#26344c}.btn.ghost{background:#182235}.btn.danger{background:#47202a}.btn:disabled{opacity:.5}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:0 0 14px}.panel h2{margin:0 0 7px;font-size:23px}.muted{color:var(--muted);font-size:13px;line-height:1.45}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.mode{background:var(--card2);border:1px solid var(--line);border-radius:17px;padding:15px}.mode .ico{font-size:25px}.mode h3{margin:7px 0 5px}.mode p{margin:0 0 12px;color:#9aa5b7;font-size:13px;line-height:1.45}.input,textarea,select{width:100%;background:#090e16;color:#fff;border:1px solid #2b364b;border-radius:12px;padding:12px;outline:none}.input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{min-height:110px;resize:vertical}.field{margin-top:10px}.label{font-size:12px;color:#aab4c4;margin-bottom:6px;display:block}.status{min-height:22px;color:#aab4c4;font-size:13px;margin-top:10px}.progress{height:7px;background:#202a3b;border-radius:20px;overflow:hidden;margin-top:8px}.bar{height:100%;width:0;background:var(--accent);transition:.25s}.topic{background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:13px}.topic h3{font-size:15px;line-height:1.35;margin:6px 0 10px}.score{color:var(--green);font-weight:900;font-size:18px}.hidden{display:none!important}.video video{width:100%;max-height:560px;background:#000;border-radius:15px}.download{display:inline-block;margin-top:10px;background:#26344c;color:#fff;text-decoration:none;padding:11px 14px;border-radius:11px;font-weight:800}.scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.scenes img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:12px}.tab{white-space:nowrap;background:#121b2a;color:#aeb8c8;border:1px solid #253149;border-radius:999px;padding:9px 13px;font-weight:800}.tab.active{background:#7181ff;color:#fff;border-color:#7181ff}.timeline{display:flex;gap:9px;overflow:auto;padding:10px 0}.clip{min-width:125px;background:#101927;border:1px solid #2b3850;border-radius:12px;padding:8px}.clip img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px}.clip small{display:block;color:#a7b1c1;margin-top:5px}.bottom{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(9,13,22,.97);border-top:1px solid #202838;padding:8px max(10px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-bottom))}.nav{max-width:920px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.nav button{background:transparent;border:0;color:#8793a6;padding:8px 3px;border-radius:12px;font-size:11px;font-weight:800}.nav button.active{background:#182235;color:#fff}.nav b{display:block;font-size:18px;margin-bottom:2px}.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#182235;border:1px solid #33415a;padding:11px 15px;border-radius:12px;z-index:50;max-width:90%;font-size:13px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero h1{font-size:30px}.scenes{grid-template-columns:repeat(2,1fr)}.panel{padding:16px}.top{padding:12px}.brand{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div><div class="brand">🚀 AI Viral Studio</div><div class="sub">Create • Edit • Publish</div></div>
+  <div class="server"><div id="health">Checking…</div><div id="healthDetail" class="sub"></div></div>
+</div></header>
+
+<main class="wrap">
+<!-- HOME -->
+<section id="home" class="page active">
+  <section class="hero">
+    <div class="eyebrow">FULL AI VIDEO WORKFLOW</div>
+    <h1>Topic se original video tak — ek hi app.</h1>
+    <p>Viral topic dhoondo, sample video analyse karo, research karo, short ya long video banao, apna face use karo aur YouTube par publish karo.</p>
+    <div class="row"><button class="btn" onclick="go('create')">🚀 Create Video</button><button class="btn secondary" onclick="go('trends')">🔥 Viral Radar</button></div>
+    <div id="homeStatus" class="status"></div>
+  </section>
+  <section class="panel"><h2>⚡ Creation Modes</h2><div class="grid">
+    <div class="mode"><div class="ico">🎥</div><h3>Reference</h3><p>Sample video ka high-level hook, pacing aur style analyse karke original concept.</p><button class="btn" onclick="go('create');openCreate('reference')">Open</button></div>
+    <div class="mode"><div class="ico">🔎</div><h3>Topic Research</h3><p>Topic par web signals collect karke research-based original script.</p><button class="btn" onclick="go('create');openCreate('research')">Open</button></div>
+    <div class="mode"><div class="ico">🔥</div><h3>Viral Radar</h3><p>Recent YouTube signals ko score karke promising topics.</p><button class="btn" onclick="go('trends')">Open</button></div>
+    <div class="mode"><div class="ico">🎬</div><h3>10-Min Long</h3><p>Detailed script, many scenes, narration aur long-form MP4 workflow.</p><button class="btn" onclick="go('create');openCreate('long')">Open</button></div>
+  </div></section>
+  <section class="panel"><h2>👤 Your Creator Mode</h2><p class="muted">Apni photo/talking-head video upload karke presenter workflow use karo.</p><button class="btn" onclick="go('create');openCreate('face')">👤 My Face Studio</button></section>
+</section>
+
+<!-- CREATE -->
+<section id="create" class="page">
+  <div class="tabs">
+    <button class="tab active" data-mode="short" onclick="openCreate('short')">🎬 Short</button>
+    <button class="tab" data-mode="reference" onclick="openCreate('reference')">🎥 Reference</button>
+    <button class="tab" data-mode="research" onclick="openCreate('research')">🔎 Research</button>
+    <button class="tab" data-mode="long" onclick="openCreate('long')">🎞 Long</button>
+    <button class="tab" data-mode="face" onclick="openCreate('face')">👤 My Face</button>
+  </div>
+
+  <section id="create-short" class="panel createPane">
+    <h2>🎬 Create Short Video</h2><p class="muted">Topic do → 90–130 word script → 4 visuals → Hindi/Hinglish voice → vertical MP4.</p>
+    <div class="field"><label class="label">Topic</label><input class="input" id="manualTopic" placeholder="Example: AI se business kaise start kare?"></div>
+    <button class="btn" style="margin-top:10px" onclick="createManual()">🎬 Create this video</button>
+  </section>
+
+  <section id="create-reference" class="panel createPane hidden">
+    <h2>🎥 Reference Studio</h2><p class="muted">Sample video upload karo. App exact copy nahi karega; high-level structure aur improvements nikalega.</p>
+    <div class="field"><input class="input" id="sampleVideo" type="file" accept="video/*"></div>
+    <button class="btn" style="margin-top:10px" onclick="analyzeSample()">🧠 Analyze & Make Better Plan</button>
+    <div id="refStatus" class="status"></div><div id="refResult" class="hidden">
+      <h3 id="refTitle"></h3><p id="refSummary" class="muted"></p><pre id="refJson" class="muted" style="white-space:pre-wrap"></pre>
+      <button class="btn" onclick="createFromReference()">🎬 Create Improved Video</button>
+    </div>
+  </section>
+
+  <section id="create-research" class="panel createPane hidden">
+    <h2>🔎 Topic Research Mode</h2><p class="muted">Topic → research signals → key points → original script → video.</p>
+    <div class="field"><input class="input" id="researchTopic" placeholder="Example: India mein AI jobs ka future"></div>
+    <button class="btn" style="margin-top:10px" onclick="researchCreate()">🔎 Research + Create Video</button>
+    <div id="researchStatus" class="status"></div><div id="researchResult" class="hidden"><pre id="researchJson" class="muted" style="white-space:pre-wrap"></pre></div>
+  </section>
+
+  <section id="create-long" class="panel createPane hidden">
+    <h2>🎞 10-Minute Long Video</h2><p class="muted">Detailed topic → long script → multiple scenes → narration → approximately 10-minute vertical MP4.</p>
+    <div class="field"><input class="input" id="longTopic" placeholder="Example: AI se business kaise start kare?"></div>
+    <button class="btn" style="margin-top:10px" onclick="createLong()">🎬 Create 10-Minute Video</button>
+    <div id="longStatus" class="status"></div><div class="progress"><div id="longBar" class="bar"></div></div>
+  </section>
+
+  <section id="create-face" class="panel createPane hidden">
+    <h2>👤 My Face Studio</h2><p class="muted">Apna face use karne ke liye clear photo ya talking-head video upload karo. Final lip-sync provider key configured hone par live hoga.</p>
+    <div class="field"><label class="label">📷 Face Photo</label><input class="input" id="facePhoto" type="file" accept="image/*"></div>
+    <div class="field"><label class="label">🎥 Talking Video (10–30 sec)</label><input class="input" id="faceVideo" type="file" accept="video/*"></div>
+    <div class="field"><label class="label">🎙️ Audio for Lip-Sync (optional)</label><input class="input" id="faceAudio" type="file" accept="audio/*"></div>
+    <div class="field"><label class="label">Presenter style</label><select class="input" id="faceMode"><option value="mixed">🔄 Mixed — Face + AI visuals</option><option value="full">👤 Full Presenter</option><option value="intro">🎬 Intro / Outro</option></select></div>
+    <button class="btn" style="margin-top:10px" onclick="prepareFace()">👤 Save My Face Asset</button>
+    <div id="faceStatus" class="status"></div>
+  </section>
+</section>
+
+<!-- TRENDS -->
+<section id="trends" class="page">
+  <section class="panel"><div class="row" style="justify-content:space-between"><div><h2>🔥 Viral Radar</h2><div class="muted">Recent YouTube trend signals, scored by views and velocity.</div></div><button class="btn" onclick="loadTrends()">Refresh</button></div><div id="topics" class="grid" style="margin-top:12px"></div></section>
+</section>
+
+<!-- STUDIO -->
+<section id="studio" class="page">
+  <section id="result" class="panel hidden">
+    <div class="row" style="justify-content:space-between"><h2 id="rtitle">Video Result</h2><span id="resultBadge" class="score">READY</span></div>
+    <p id="rhook"></p><p id="rscript" class="muted"></p>
+    <div class="row"><button class="btn" onclick="go('create');openCreate('face')">👤 Use My Face</button><button class="btn secondary" onclick="go('publish')">📤 Publish</button></div>
+    <div class="scenes" id="scenes"></div>
+    <div class="video" style="margin-top:14px"><video id="player" controls playsinline></video><a id="download" class="download" download>⬇ Download Video</a></div>
+  </section>
+  <section id="vnEditor" class="panel hidden">
+    <div class="row" style="justify-content:space-between"><h2>✂️ VN-style Editor</h2><button class="btn" onclick="renderEdited()">🎞 Render Edited Video</button></div>
+    <p class="muted">Scene reorder, duration, text, duplicate/delete.</p>
+    <div id="timeline" class="timeline"></div>
+    <div class="field"><label class="label">Selected scene</label><select id="sceneSelect" class="input" onchange="selectScene(Number(this.value))"></select></div>
+    <div class="grid">
+      <div class="field"><label class="label">Duration (seconds)</label><input id="sceneDuration" class="input" type="number" min="1" max="15" step=".5" onchange="updateScene()"></div>
+      <div class="field"><label class="label">Caption / text</label><input id="sceneText" class="input" onchange="updateScene()"></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn secondary" onclick="moveScene(-1)">⬅ Left</button><button class="btn secondary" onclick="moveScene(1)">Right ➡</button><button class="btn secondary" onclick="duplicateScene()">Duplicate</button><button class="btn danger" onclick="deleteScene()">Delete</button></div>
+    <div id="editorStatus" class="status"></div>
+  </section>
+  <section class="panel"><h2>📦 Current Project</h2><p class="muted">Generated video, scenes and editor state appear here after creation.</p></section>
+</section>
+
+<!-- PUBLISH -->
+<section id="publish" class="page">
+  <section class="panel"><h2>📤 Publish to YouTube</h2><p class="muted">Generated video ko YouTube channel par upload karne ke liye pehle account connect karo.</p>
+    <div class="row"><a class="btn" href="/api/youtube/auth">🔗 Connect YouTube</a><button class="btn secondary" onclick="checkYT()">Check Connection</button></div>
+    <div id="ytConn" class="status"></div>
+    <div class="field"><label class="label">Title</label><input id="ytTitle" class="input" placeholder="YouTube title"></div>
+    <div class="field"><label class="label">Description</label><textarea id="ytDesc" placeholder="YouTube description"></textarea></div>
+    <div class="field"><label class="label">Tags</label><input id="ytTags" class="input" placeholder="AI, technology, business"></div>
+    <div class="field"><label class="label">Privacy</label><select id="ytPrivacy" class="input"><option value="private">Private</option><option value="unlisted">Unlisted</option><option value="public">Public</option></select></div>
+    <button class="btn" style="margin-top:10px" onclick="uploadToYouTube()">📤 Upload Video</button><div id="uploadStatus" class="status"></div>
+  </section>
+</section>
+</main>
+
+<nav class="bottom"><div class="nav">
+<button class="active" data-page="home" onclick="go('home')"><b>⌂</b>Home</button>
+<button data-page="create" onclick="go('create')"><b>＋</b>Create</button>
+<button data-page="studio" onclick="go('studio')"><b>✂</b>Studio</button>
+<button data-page="publish" onclick="go('publish')"><b>↥</b>Publish</button>
+</div></nav>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let referencePlan=null,currentVideo=null,editorScenes=[],selectedScene=0;
+async function api(url,opt){const r=await fetch(url,opt);let j={};try{j=await r.json()}catch{}if(!r.ok||j.ok===false)throw new Error(j.error||"Request failed");return j}
+function toast(t){$("toast").textContent=t;$("toast").classList.remove("hidden");clearTimeout(window.__toast);window.__toast=setTimeout(()=>$("toast").classList.add("hidden"),2800)}
+function go(page){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));$(page).classList.add("active");document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===page));window.scrollTo({top:0,behavior:"smooth"})}
+function openCreate(mode){document.querySelectorAll(".createPane").forEach(x=>x.classList.add("hidden"));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.mode===mode));$("create-"+mode).classList.remove("hidden")}
+async function health(){try{const j=await api("/api/health");$("health").textContent=(j.openai?"● Server online":"● Server online");$("health").className=j.openai?"online":"offline";$("healthDetail").textContent=j.openai?"AI key connected":"Add OPENAI_API_KEY"}catch(e){$("health").textContent="● Server offline";$("health").className="offline";$("healthDetail").textContent=e.message}}
+async function loadTrends(){try{$("topics").innerHTML="<div class='muted'>Searching trends…</div>";const j=await api("/api/trends");$("topics").innerHTML=j.items.map(x=>`<div class="topic"><div class="muted">${x.channel||x.source||"Trend signal"}${x.views!=null?" • "+Number(x.views).toLocaleString()+" views":""}</div><h3>${escapeHtml(x.title)}</h3><div class="row"><span class="score">${x.score}</span><button class="btn" onclick='create(${JSON.stringify(x.title)})'>🎬 Create</button></div></div>`).join("")}catch(e){$("topics").innerHTML="<div class='muted'>"+escapeHtml(e.message)+"</div>"}}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m]))}
+async function create(topic){try{$("homeStatus").textContent="AI video generate ho raha hai…";const plan=await api("/api/plan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic:topic||null})});const j=await api("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic:topic||null,plan:plan.plan})});show(j);toast("✅ Video ready");go("studio")}catch(e){toast("❌ "+e.message);$("homeStatus").textContent=e.message}}
+async function createManual(){const t=$("manualTopic").value.trim();if(!t)return toast("Topic likho.");await create(t)}
+async function analyzeSample(){const f=$("sampleVideo").files[0];if(!f)return toast("Sample video select karo.");$("refStatus").textContent="Sample analyze ho raha hai…";const fd=new FormData();fd.append("video",f);try{const j=await api("/api/reference/analyze",{method:"POST",body:fd});referencePlan=j.analysis;$("refResult").classList.remove("hidden");$("refTitle").textContent=referencePlan.title_idea||"Improved concept";$("refSummary").textContent=`Hook: ${referencePlan.hook_style||"-"} • Pacing: ${referencePlan.pacing||"-"} • Visual: ${referencePlan.visual_style||"-"}`;$("refJson").textContent=JSON.stringify(referencePlan,null,2);$("refStatus").textContent="✅ Analysis ready."}catch(e){$("refStatus").textContent="❌ "+e.message}}
+async function createFromReference(){if(!referencePlan)return;const topic=referencePlan.title_idea||"Improved original video";await create(topic)}
+async function researchCreate(){const t=$("researchTopic").value.trim();if(!t)return toast("Topic likho.");$("researchStatus").textContent="🔎 Research + script…";try{const j=await api("/api/research",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic:t})});$("researchResult").classList.remove("hidden");$("researchJson").textContent=JSON.stringify(j.research,null,2);await create(t)}catch(e){$("researchStatus").textContent="❌ "+e.message}}
+async function createLong(){const t=$("longTopic").value.trim();if(!t)return toast("Topic likho.");$("longStatus").textContent="🎞 Long script + scenes generate ho rahe hain…";$("longBar").style.width="15%";try{const j=await api("/api/long-generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({topic:t})});$("longBar").style.width="100%";$("longStatus").textContent="✅ Long video ready.";show(j);go("studio")}catch(e){$("longStatus").textContent="❌ "+e.message;$("longBar").style.width="0%"}}
+async function prepareFace(){const photo=$("facePhoto").files[0],video=$("faceVideo").files[0],audio=$("faceAudio").files[0];if(!photo&&!video)return toast("Photo ya talking video upload karo.");const fd=new FormData();if(photo)fd.append("photo",photo);if(video)fd.append("video",video);if(audio)fd.append("audio",audio);fd.append("mode",$("faceMode").value);$("faceStatus").textContent="⏳ Face asset upload ho raha hai…";try{const j=await api("/api/face/prepare",{method:"POST",body:fd});$("faceStatus").textContent="✅ Face asset saved. "+(j.message||"");toast("Face asset ready")}catch(e){$("faceStatus").textContent="❌ "+e.message}}
+function show(j){currentVideo=j.video; $("result").classList.remove("hidden");$("rtitle").textContent=j.plan?.title||"Generated Video";$("rhook").textContent=j.plan?.hook||"";$("rscript").textContent=j.plan?.script||"";$("player").src=j.video;$("download").href=j.video;$("download").download=(j.plan?.title||"ai-viral-video")+".mp4";const imgs=j.images||[];$("scenes").innerHTML=imgs.map(x=>`<img src="${x}" alt="scene">`).join("");editorScenes=imgs.map((x,i)=>({image:x,duration:4.5,text:""}));selectedScene=0;renderTimeline();$("vnEditor").classList.remove("hidden")}
+function renderTimeline(){$("timeline").innerHTML=editorScenes.map((s,i)=>`<div class="clip ${i===selectedScene?"active":""}" onclick="selectScene(${i})"><img src="${s.image}"><small>Scene ${i+1} • ${s.duration}s</small></div>`).join("");$("sceneSelect").innerHTML=editorScenes.map((s,i)=>`<option value="${i}">Scene ${i+1}</option>`).join("");$("sceneSelect").value=selectedScene;syncSceneInputs()}
+function selectScene(i){if(i<0||i>=editorScenes.length)return;selectedScene=i;renderTimeline()}
+function syncSceneInputs(){const s=editorScenes[selectedScene];if(!s)return;$("sceneDuration").value=s.duration;$("sceneText").value=s.text||""}
+function updateScene(){const s=editorScenes[selectedScene];if(!s)return;s.duration=Math.max(1,Math.min(15,Number($("sceneDuration").value)||4.5));s.text=$("sceneText").value||"";renderTimeline()}
+function moveScene(dir){const n=selectedScene+dir;if(n<0||n>=editorScenes.length)return;[editorScenes[selectedScene],editorScenes[n]]=[editorScenes[n],editorScenes[selectedScene]];selectedScene=n;renderTimeline()}
+function duplicateScene(){if(!editorScenes[selectedScene])return;editorScenes.splice(selectedScene+1,0,{...editorScenes[selectedScene]});selectedScene++;renderTimeline()}
+function deleteScene(){if(editorScenes.length<=1)return;editorScenes.splice(selectedScene,1);selectedScene=Math.max(0,selectedScene-1);renderTimeline()}
+async function renderEdited(){try{$("editorStatus").textContent="Rendering…";const j=await api("/api/editor/render",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({scenes:editorScenes})});currentVideo=j.video;$("player").src=j.video;$("download").href=j.video;$("editorStatus").textContent="✅ Edited video ready."}catch(e){$("editorStatus").textContent="❌ "+e.message}}
+async function checkYT(){try{const j=await api("/api/youtube/status");$("ytConn").textContent=j.connected?"✅ YouTube connected":"❗ YouTube not connected";}catch(e){$("ytConn").textContent="❌ "+e.message}}
+async function uploadToYouTube(){if(!currentVideo)return toast("Pehle video banao.");try{$("uploadStatus").textContent="Uploading…";const tags=$("ytTags").value.split(",").map(x=>x.trim()).filter(Boolean);const j=await api("/api/youtube/upload",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({videoPath:currentVideo,title:$("ytTitle").value,description:$("ytDesc").value,tags,privacyStatus:$("ytPrivacy").value})});$("uploadStatus").textContent="✅ Uploaded: "+j.url}catch(e){$("uploadStatus").textContent="❌ "+e.message}}
+health();loadTrends();checkYT();
+</script>
+</body></html>
